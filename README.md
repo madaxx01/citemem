@@ -1,5 +1,10 @@
 # citemem
 
+[![PyPI version](https://img.shields.io/pypi/v/citemem.svg)](https://pypi.org/project/citemem/)
+[![Python versions](https://img.shields.io/pypi/pyversions/citemem.svg)](https://pypi.org/project/citemem/)
+[![CI](https://github.com/madaxx01/citemem/actions/workflows/ci.yml/badge.svg)](https://github.com/madaxx01/citemem/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
 **citemem** is a zero-dependency SQLite memory library for AI agents where every memory must be backed by an exact quote from a logged source, so you can always trace why your agent believes something.
 
 - **Zero runtime dependencies** — Python ≥ 3.11 and stdlib `sqlite3` only. Bring your own LLM, embedder, and token counter.

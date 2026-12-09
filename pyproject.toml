@@ -26,7 +26,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/madaxx01/citemem"
+Homepage = "https://madaxx01.github.io/citemem/"
+Documentation = "https://madaxx01.github.io/citemem/developers.html"
 Repository = "https://github.com/madaxx01/citemem"
 Issues = "https://github.com/madaxx01/citemem/issues"
 

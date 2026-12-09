@@ -1,6 +1,7 @@
 """TDD tests for Slice 3: typed exceptions, public typing/exports, constructor validation, and WAL/busy_timeout."""
 import inspect
 from pathlib import Path
+import tomllib
 import pytest
 
 import citemem
@@ -123,6 +124,14 @@ def test_public_exports_all_protocols_py_typed_and_clean_signatures():
     # PEP 561 py.typed marker present
     pkg_dir = Path(citemem.__file__).resolve().parent
     assert (pkg_dir / "py.typed").is_file()
+
+
+def test_package_version_attribute_matches_pyproject():
+    assert "__version__" in citemem.__all__
+    assert isinstance(citemem.__version__, str) and citemem.__version__
+    pyproject_path = Path(__file__).resolve().parents[1] / "pyproject.toml"
+    pyproject = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
+    assert citemem.__version__ == pyproject["project"]["version"]
 
 
 def test_constructor_validation_and_sqlite_concurrency_options(tmp_path):

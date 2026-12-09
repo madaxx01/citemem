@@ -1,5 +1,7 @@
 """Scoped, evidence-backed incremental SQLite memory. No implicit providers."""
 
+__version__ = "0.2.0"
+
 from .async_memory import AsyncMemory
 from .exceptions import (
     BudgetExceededError,
@@ -89,6 +91,7 @@ __all__ = [
     "VerificationPolicyFn",
     "VerificationPolicyRequest",
     "VerificationRejectedError",
+    "__version__",
     "completion_response_schema",
     "summary_response_schema",
 ]
