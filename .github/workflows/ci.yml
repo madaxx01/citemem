@@ -47,5 +47,4 @@ jobs:
           python -m pip install build
           python -m build --wheel
           python -m venv .wheel-ci-venv
-          .wheel-ci-venv/bin/python -m pip install --no-deps dist/citemem-*.whl || .wheel-ci-venv/Scripts/python.exe -m pip install --no-deps dist/citemem-*.whl
-          .wheel-ci-venv/bin/python examples/support_agent_memory.py || .wheel-ci-venv/Scripts/python.exe examples/support_agent_memory.py
+          python -c "import glob, pathlib, subprocess, sys; venv = pathlib.Path('.wheel-ci-venv'); py = venv / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python'); wheels = glob.glob('dist/citemem-*.whl'); assert len(wheels) == 1, wheels; subprocess.run([str(py), '-m', 'pip', 'install', '--no-deps', wheels[0]], check=True); subprocess.run([str(py), 'examples/support_agent_memory.py'], check=True)"
