@@ -1,0 +1,20 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include SECURITY.md
+include ROADMAP.md
+include uv.lock
+recursive-include examples *.py
+recursive-include tests *.py *.json *.cjs
+prune site
+prune .uv-cache
+prune .venv
+prune .wheel-venv
+prune .tmp
+prune .test-tmp
+prune .demo-tmp
+prune .pytest_cache
+prune build
+prune dist
+global-exclude *.py[cod]

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales desk · citemem</title>
+  <link rel="stylesheet" href="sales.css">
+  <script defer src="engine.js"></script>
+  <script defer src="sales-fixtures.js"></script>
+  <script defer src="sales.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a href="index.html" class="brand"><span class="mark" aria-hidden="true">cm</span> citemem</a>
+      <nav class="bar-links" aria-label="Developer navigation">
+        <a href="developers.html#guides" class="docs">Quickstart &amp; Playbooks</a>
+        <a href="developers.html#examples" class="docs">Examples</a>
+        <a href="developers.html#playground" class="docs docs-cta">Developer playground <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="intro">
+      <h1>Your sales desk</h1>
+      <p>Pick an account and update your briefing with the customer’s latest news — powered by quote-backed, isolated SQLite memory.</p>
+    </header>
+    <noscript>Enable JavaScript to try the interactive sample accounts.</noscript>
+    <div class="desk">
+      <aside class="accounts">
+        <h2 class="caption">Sample accounts</h2>
+        <div id="accounts" role="group" aria-label="Choose a sales scenario"></div>
+      </aside>
+      <div class="workspace">
+        <section class="brief" aria-labelledby="question">
+          <div class="brief-top"><span class="caption">Account briefing</span><span id="account-name"></span></div>
+          <h2 id="question"></h2>
+          <dl id="facts"></dl>
+          <details id="history"><summary id="history-title">View source notes</summary><div id="sources"></div></details>
+        </section>
+        <section class="correspondence" aria-labelledby="mail-title">
+          <div class="mail-head"><span class="caption" id="mail-kind">Incoming message</span><time id="mail-date"></time></div>
+          <h2 id="mail-title"></h2>
+          <p class="byline" id="mail-sender"></p>
+          <blockquote id="mail-body"></blockquote>
+          <div class="actions"><button id="apply" type="button"></button><button id="replay" type="button" hidden>Replay scenario</button></div>
+        </section>
+        <p class="notice" role="status" id="notice"></p>
+      </div>
+    </div>
+
+    <section class="dev-bridge" aria-labelledby="dev-bridge-title">
+      <div class="dev-bridge-copy">
+        <span class="caption">How to use citemem in Python</span>
+        <h2 id="dev-bridge-title">4 calls behind every briefing</h2>
+        <p>
+          Every account above is an isolated <code>namespace</code> inside one SQLite file. You ingest raw emails or tool outputs, pass your own LLM or deterministic extractor to <code>process_pending()</code>, query current facts with <code>retrieve()</code>, and assemble budget-checked prompts with <code>context()</code>.
+        </p>
+        <div class="bridge-links">
+          <a class="bridge-btn primary" href="developers.html#guides">5-Min Quickstart &amp; Playbooks &rarr;</a>
+          <a class="bridge-btn" href="developers.html#examples">Support, SRE &amp; Sales Examples</a>
+          <a class="bridge-btn" href="developers.html#playground">Open Full Playground</a>
+        </div>
+      </div>
+      <pre class="bridge-code"><code>from citemem import Memory
+
+with Memory("sales.sqlite3", "account:acme-studio",
+            completion=my_llm_adapter, token_counter=len) as mem:
+    # 1. Store raw customer message verbatim
+    mem.ingest("email-2", "Priya Shah is handling purchasing now.",
+               subject="Acme Studio", origin="user", observed_at=1798848000)
+
+    # 2. Extract quote-backed revision (keeps Jordan Lee in history)
+    mem.process_pending(max_sources=16)
+
+    # 3. Read current facts &amp; build a budget-checked prompt
+    brief = mem.context("Acme Studio", budget=2000)
+    print(brief["text"], brief["degraded"])</code></pre>
+    </section>
+
+    <footer>Fictional accounts · Scripted, offline demo · See <code>examples/sales_desk_memory.py</code> for the runnable Python version</footer>
+  </main>
+</body>
+</html>

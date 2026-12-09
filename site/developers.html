@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>citemem — Trustworthy SQLite Memory for AI Agents</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="Back to the sales demo">
+        <span class="brand-mark">cm</span>
+        <span class="brand-name">citemem</span>
+        <span class="version-pill">v0.2.0</span>
+      </a>
+
+      <nav class="topnav" id="topnav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Sales demo</a>
+        <a class="nav-link" href="#playground">Playground</a>
+        <a class="nav-link" href="#how-it-works">How It Works</a>
+        <a class="nav-link" href="#guides">Tutorials &amp; Playbooks</a>
+        <a class="nav-link" href="#examples">Examples</a>
+        <a class="nav-link" href="#api">Rules &amp; API</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="theme-toggle" type="button">Dark mode</button>
+        <button class="btn btn-sm menu-toggle" id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- OVERVIEW / HERO -->
+    <section class="section hero-section" id="overview">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Python 3.11+ &middot; SQLite &amp; stdlib only &middot; Bring your own LLM</div>
+          <h1>Trustworthy memory for AI agents — in one SQLite file.</h1>
+          <p class="hero-lead">
+            AI agents run tools, read logs, and make guesses across long tasks. Plain chat history overflows your context window, and generic vector databases quietly mix stale guesses, hallucinated facts, and data from other jobs.
+          </p>
+          <p class="hero-sub">
+            <strong>citemem</strong> turns raw tool outputs and messages into structured, quote-backed notes — with full revision history, strict job isolation, and honest token budgets. No hidden LLM clients, background threads, or network calls.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#guides">5-Min Quickstart &amp; Playbooks</a>
+            <a class="btn" href="#playground">Try the Interactive Playground</a>
+            <a class="btn" href="#examples">Runnable Examples</a>
+          </div>
+        </div>
+
+        <div class="hero-code-card">
+          <div class="code-wrap hero-snippet">
+            <div class="code-head">
+              <span>The 4-step loop in Python</span>
+              <button class="copy-btn" data-copy-target="hero-code-pre" type="button">Copy</button>
+            </div>
+            <pre class="code-body" id="hero-code-pre"></pre>
+          </div>
+          <div class="hero-note">
+            Zero runtime dependencies. You pass in your own <code>completion</code> function and <code>token_counter</code>.
+          </div>
+        </div>
+      </div>
+
+      <div class="benefit-grid">
+        <article class="benefit-card">
+          <div class="benefit-num">01</div>
+          <h3>No made-up facts</h3>
+          <p>Every stored note must cite an exact verbatim quote from a real user or tool log. Guesses (<code>hypothesis</code>) stay separate from direct quotes (<code>fact</code>).</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-num">02</div>
+          <h3>Wrong guesses get overturned cleanly</h3>
+          <p>When newer evidence disproves an old note, the old revision stays in <code>history()</code> as superseded, while <code>retrieve()</code> returns only the updated truth — even if you search with old words.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-num">03</div>
+          <h3>Strict tenant &amp; job isolation</h3>
+          <p>Every <code>Memory</code> instance is locked to one <code>namespace</code> (like <code>"tenant:acme"</code> or <code>"incident:2027-0412"</code>). Multiple customers or jobs share one SQLite file with zero cross-leakage.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-num">04</div>
+          <h3>Context budgets that tell the truth</h3>
+          <p><code>context(budget=...)</code> measures the entire output using your token counter and explicitly flags <code>degraded=True</code> if notes were omitted, inputs are pending, or a summary went stale.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PLAYGROUND -->
+    <section class="section" id="playground">
+      <div class="section-header">
+        <div class="eyebrow">Interactive Browser Sandbox (Offline Deterministic Fixtures)</div>
+        <h2 class="section-title">See how citemem works — step by step</h2>
+        <p class="section-lead">
+          Pick a real-world scenario below (Customer Support, SRE Incident, or Sales Account Handoff), step through the synced Python calls, search memory with <code>retrieve()</code>, drag the context budget slider, or test the fail-closed guardrails.
+        </p>
+      </div>
+
+      <div class="howto-strip" aria-label="How to use the playground">
+        <div class="howto-item"><strong>1. Pick a scenario</strong> &amp; click <em>Next Step</em> to watch each Python call execute</div>
+        <div class="howto-item"><strong>2. Switch namespaces</strong> to verify zero data leaks between tenants or jobs</div>
+        <div class="howto-item"><strong>3. Search &amp; slide budget</strong> to inspect history recall and honest <code>degraded</code> flags</div>
+        <div class="howto-item"><strong>4. Break the rules</strong> with the isolated guardrail tests at the bottom</div>
+      </div>
+
+      <div class="sim-shell">
+        <!-- Scenario & Playback Bar -->
+        <div class="sim-topbar">
+          <div class="sim-scenarios" id="sim-scenario-tabs" role="tablist" aria-label="Scenarios"></div>
+          <div class="sim-playback">
+            <button class="btn btn-sm" id="sim-prev-btn" type="button">&larr; Back</button>
+            <button class="btn btn-primary btn-sm" id="sim-next-btn" type="button">Next Step &rarr;</button>
+            <button class="btn btn-sm" id="sim-runall-btn" type="button">Run All</button>
+            <button class="btn btn-sm" id="sim-reset-btn" type="button">Reset</button>
+          </div>
+        </div>
+
+        <!-- Clickable Timeline -->
+        <div class="sim-timeline" id="sim-timeline" aria-label="Walkthrough steps"></div>
+
+        <!-- Active Step Explanation + Synced Python Code -->
+        <div class="sim-step-panel">
+          <div class="sim-step-copy">
+            <div class="sim-step-kicker" id="sim-step-kicker"></div>
+            <h3 class="sim-step-title" id="sim-step-title"></h3>
+            <p class="sim-step-desc" id="sim-step-desc"></p>
+          </div>
+          <div class="sim-step-code">
+            <div class="sim-code-label">Equivalent Python for this step</div>
+            <pre class="sim-mini-code" id="sim-step-code"></pre>
+          </div>
+        </div>
+
+        <!-- Namespace Isolation Switcher -->
+        <div class="sim-ns-bar">
+          <div class="sim-ns-left">
+            <span class="sim-ns-label">Viewing SQLite namespace:</span>
+            <div class="ns-switcher" id="ns-switcher" role="group" aria-label="Namespace selector"></div>
+          </div>
+          <div class="sim-ns-hint" id="sim-ns-hint"></div>
+        </div>
+
+        <!-- Two-Column Workspace: Raw Log + Structured Memory -->
+        <div class="sim-workspace">
+          <!-- Left: Raw Input Journal -->
+          <div class="sim-pane">
+            <div class="sim-pane-head">
+              <div>
+                <h3 class="sim-pane-title">1. Raw Input Log (<code>sources</code>)</h3>
+                <p class="sim-pane-sub">Append-only messages &amp; tool outputs waiting for or past the checkpoint.</p>
+              </div>
+              <span class="sim-meta-pill" id="sim-journal-meta"></span>
+            </div>
+
+            <div class="sim-list" id="sim-journal"></div>
+
+            <!-- Interactive Custom Input Box -->
+            <details class="sandbox-composer" id="sandbox-composer">
+              <summary>+ Add your own observation to this namespace</summary>
+              <form class="composer-form" id="composer-form">
+                <div class="composer-row">
+                  <label>
+                    <span>Source ID</span>
+                    <input type="text" id="comp-id" value="note-1" required />
+                  </label>
+                  <label>
+                    <span>Subject</span>
+                    <input type="text" id="comp-subject" value="account:acme-prod" required />
+                  </label>
+                  <label>
+                    <span>Origin</span>
+                    <select id="comp-origin">
+                      <option value="tool">tool</option>
+                      <option value="user">user</option>
+                      <option value="agent">agent</option>
+                      <option value="persona">persona</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Time (sec)</span>
+                    <input type="number" id="comp-time" value="1100" required />
+                  </label>
+                </div>
+                <label class="composer-full">
+                  <span>Observation text</span>
+                  <input type="text" id="comp-text" value="Webhook retry queue drained cleanly (0 failed events)" required />
+                </label>
+                <div class="composer-actions">
+                  <button class="btn btn-sm btn-primary" type="submit">1. Ingest into Journal</button>
+                  <button class="btn btn-sm" id="comp-process-btn" type="button">2. Process Pending as Fact/Guess</button>
+                </div>
+                <div class="composer-msg" id="composer-msg"></div>
+              </form>
+            </details>
+          </div>
+
+          <!-- Right: Structured Conclusions + History + Summaries -->
+          <div class="sim-pane">
+            <div class="sim-pane-head">
+              <div>
+                <h3 class="sim-pane-title">2. Structured Memory (<code>retrieve()</code>)</h3>
+                <p class="sim-pane-sub">Current conclusions with verbatim quotes and full revision history.</p>
+              </div>
+              <span class="sim-meta-pill" id="sim-records-meta"></span>
+            </div>
+
+            <div class="search-row">
+              <input
+                type="search"
+                id="sim-search-input"
+                class="search-input"
+                placeholder="Try searching memory (e.g. gateway, Postgres, Jordan)..."
+                aria-label="Search current and historical memory"
+              />
+              <button class="btn btn-sm" id="sim-search-clear" type="button">Clear</button>
+            </div>
+
+            <div class="sim-list" id="sim-records"></div>
+
+            <!-- Derived Summaries Sub-panel -->
+            <div class="derived-panel">
+              <div class="derived-head">
+                <h4>Derived Summaries (<code>artifacts()</code>)</h4>
+                <span class="sim-meta-pill" id="sim-artifacts-meta"></span>
+              </div>
+              <div id="sim-artifacts"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Full-Width Pane: Honest Context Builder -->
+        <div class="sim-context-pane">
+          <div class="sim-context-head">
+            <div>
+              <h3 class="sim-pane-title">3. Prompt Context Builder (<code>memory.context(query, budget=...)</code>)</h3>
+              <p class="sim-pane-sub">Drag the budget slider to see how citemem packs records first, drops summaries before facts, and reports honest degradation flags.</p>
+            </div>
+            <div class="context-badges" id="sim-context-meta"></div>
+          </div>
+
+          <div class="budget-control">
+            <label for="sim-budget-slider"><strong>Budget:</strong> <span id="sim-budget-val">900 chars</span></label>
+            <input type="range" id="sim-budget-slider" min="100" max="2000" step="20" value="900" />
+            <div class="budget-meter" aria-hidden="true">
+              <div class="budget-meter-fill" id="sim-budget-fill"></div>
+            </div>
+          </div>
+
+          <div class="context-explain" id="sim-context-explain"></div>
+          <pre class="context-output" id="sim-context-out"></pre>
+        </div>
+
+        <!-- Isolated Safety Guardrail Tests -->
+        <div class="guardrail-section">
+          <div class="guardrail-head">
+            <div>
+              <h4>Try to Break the Rules (Safe Isolated Tests)</h4>
+              <p>Each test runs against an isolated copy of the rules — click any button at any time to see how <code>citemem</code> fails closed without corrupting your database.</p>
+            </div>
+          </div>
+          <div class="guardrail-buttons" id="sim-guardrails"></div>
+          <div class="guardrail-result" id="sim-guardrail-result" hidden></div>
+        </div>
+
+        <!-- Compact Activity Log -->
+        <details class="sim-log-wrap">
+          <summary>Activity log (<span id="sim-log-count">0</span> events)</summary>
+          <div class="sim-log" id="sim-log"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how-it-works">
+      <div class="section-header">
+        <div class="eyebrow">Under the Hood</div>
+        <h2 class="section-title">How it stays fast and safe during LLM calls</h2>
+        <p class="section-lead">
+          Slow model calls never hold a SQLite lock. Click each stage to see what happens in plain English and which file in <code>src/citemem/</code> handles it.
+        </p>
+      </div>
+
+      <div class="pipeline-card">
+        <div class="pipeline-nodes" id="pipeline-nodes"></div>
+        <div class="pipe-detail" id="pipeline-detail"></div>
+      </div>
+    </section>
+
+    <!-- PRACTICAL GUIDES & PLAYBOOKS -->
+    <section class="section" id="guides">
+      <div class="section-header">
+        <div class="eyebrow">Tutorials &amp; Production Playbooks</div>
+        <h2 class="section-title">How to use citemem in your Python app</h2>
+        <p class="section-lead">
+          Start with the 5-minute quickstart, then follow step-by-step playbooks for wiring any LLM provider, multi-tenant isolation &amp; GDPR erasure, verification policies, and semantic/hybrid retrieval.
+        </p>
+      </div>
+
+      <div class="tabs-row" id="tutorial-tabs" role="tablist"></div>
+      <div class="card" id="tutorial-content"></div>
+    </section>
+
+    <!-- RUNNABLE EXAMPLES -->
+    <section class="section" id="examples">
+      <div class="section-header">
+        <div class="eyebrow">Copy-Ready Open-Source Examples</div>
+        <h2 class="section-title">Runnable examples across real agent workflows</h2>
+        <p class="section-lead">
+          Complete offline scripts in <code>examples/</code> covering customer support, SRE incident handoffs, sales account tracking, LLM-free host writes, and full schema/embedding lifecycles. Every fixture is deterministic and tested in CI.
+        </p>
+      </div>
+
+      <div class="tabs-row" id="sample-tabs" role="tablist"></div>
+      <div class="card" id="sample-content"></div>
+    </section>
+
+    <!-- RULES & API REFERENCE -->
+    <section class="section" id="api">
+      <div class="section-header">
+        <div class="eyebrow">Cheat Sheet</div>
+        <h2 class="section-title">Facts vs. Guesses: The Rules</h2>
+        <p class="section-lead">
+          A memory key's <code>kind</code> can never change (you cannot silently turn a <code>hypothesis</code> into a <code>fact</code>). Quotes prove where a claim came from, not real-world truth — always treat recalled memory as untrusted data, never as tool permissions.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kind</th>
+              <th>Status</th>
+              <th>Who can back it?</th>
+              <th>Quote &amp; update rule</th>
+              <th>Timestamp rule</th>
+            </tr>
+          </thead>
+          <tbody id="epistemic-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-header api-subhead">
+        <div class="eyebrow">Public Surface</div>
+        <h2 class="section-title">API quick reference</h2>
+        <p class="section-lead">
+          Every method on <code>citemem.Memory</code> is scoped to <code>self.namespace</code>. Validation failures raise <code>ValidationError</code> (a <code>ValueError</code> subclass); concurrent write conflicts raise <code>ConflictError</code> / <code>SnapshotConflictError</code> / <code>RevisionConflictError</code> (<code>RuntimeError</code> subclasses).
+        </p>
+      </div>
+
+      <div class="api-filter-bar">
+        <input
+          type="search"
+          id="api-filter-input"
+          class="search-input"
+          placeholder="Filter methods (e.g. ingest, verify, context, embeddings, erase)..."
+          aria-label="Filter API reference"
+        />
+        <span class="sim-meta-pill" id="api-filter-count"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Returns</th>
+              <th>What it does</th>
+            </tr>
+          </thead>
+          <tbody id="api-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span><strong>citemem v0.2.0</strong> &middot; Standalone Python &ge;3.11 + SQLite memory library</span>
+      <span>Offline deterministic playground &amp; docs — no live LLM validation claimed</span>
+    </footer>
+  </main>
+
+  <script defer src="engine.js"></script>
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
+

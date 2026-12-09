@@ -1,0 +1,131 @@
+{
+  "sources": [
+    {
+      "source_id": "banner",
+      "text": "Server: OldHTTP/1.0; raw-quote-only-token",
+      "subject": "host:edge-01",
+      "origin": "tool",
+      "observed_at": 1000
+    },
+    {
+      "source_id": "probe",
+      "text": "Protocol probe: patched reverse proxy",
+      "subject": "host:edge-01",
+      "origin": "tool",
+      "observed_at": 1010
+    },
+    {
+      "source_id": "ssh-scan",
+      "text": "OpenSSH_9.3 on port 22",
+      "subject": "host:bastion-02",
+      "origin": "tool",
+      "observed_at": 1020
+    }
+  ],
+  "batches": [
+    {
+      "processed_ids": ["banner"],
+      "changes": [
+        {
+          "key": "service-vulnerability",
+          "subject": "host:edge-01",
+          "text": "OldHTTP/1.0 banner suggests legacy web service",
+          "kind": "hypothesis",
+          "status": "tentative",
+          "expected_revision": 0,
+          "evidence": [
+            {
+              "source_id": "banner",
+              "quote": "Server: OldHTTP/1.0; raw-quote-only-token"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "processed_ids": ["probe"],
+      "changes": [
+        {
+          "key": "service-vulnerability",
+          "subject": "host:edge-01",
+          "text": "Patched reverse proxy mitigates legacy banner",
+          "kind": "hypothesis",
+          "status": "refuted",
+          "expected_revision": 1,
+          "evidence": [
+            {
+              "source_id": "probe",
+              "quote": "Protocol probe: patched reverse proxy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "processed_ids": ["ssh-scan"],
+      "changes": [
+        {
+          "key": "ssh-daemon",
+          "subject": "host:bastion-02",
+          "text": "OpenSSH_9.3 on port 22",
+          "kind": "fact",
+          "status": "asserted",
+          "expected_revision": 0,
+          "evidence": [
+            {
+              "source_id": "ssh-scan",
+              "quote": "OpenSSH_9.3 on port 22"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "query": "",
+      "expected": [
+        ["host:bastion-02", "ssh-daemon"],
+        ["host:edge-01", "service-vulnerability"]
+      ]
+    },
+    {
+      "query": "OldHTTP",
+      "expected": [
+        ["host:edge-01", "service-vulnerability"]
+      ]
+    },
+    {
+      "query": "patched proxy",
+      "expected": [
+        ["host:edge-01", "service-vulnerability"]
+      ]
+    },
+    {
+      "query": "host:bastion-02 ssh-daemon",
+      "expected": [
+        ["host:bastion-02", "ssh-daemon"]
+      ]
+    },
+    {
+      "query": "tentative",
+      "expected": []
+    },
+    {
+      "query": "refuted",
+      "expected": []
+    },
+    {
+      "query": "hypothesis",
+      "expected": []
+    },
+    {
+      "query": "asserted",
+      "expected": []
+    },
+    {
+      "query": "raw-quote-only-token",
+      "expected": []
+    }
+  ]
+}

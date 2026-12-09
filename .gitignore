@@ -1,0 +1,26 @@
+# Python & virtual environments
+.venv/
+.wheel-venv/
+.wheel-ci-venv/
+.uv-cache/
+.tmp/
+.test-tmp/
+.demo-tmp/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Local SQLite databases & secrets
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+*.pem
+*.key
