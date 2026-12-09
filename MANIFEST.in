@@ -1,7 +1,9 @@
 include LICENSE
 include README.md
+include SPEC.md
 include CHANGELOG.md
 include CONTRIBUTING.md
+include CODE_OF_CONDUCT.md
 include SECURITY.md
 include ROADMAP.md
 include uv.lock

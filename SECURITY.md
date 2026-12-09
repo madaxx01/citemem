@@ -16,4 +16,4 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security bug (such as cross-namespace data leakage, SQL injection, provenance bypass, or privilege escalation in `verify()`), please report it privately to the maintainers rather than opening a public issue so we can coordinate a fix and advisory before disclosure.
+If you discover a security bug (such as cross-namespace data leakage, SQL injection, provenance bypass, or privilege escalation in `verify()`), please report it privately via **[GitHub Private Vulnerability Reporting](https://github.com/madaxx01/citemem/security/advisories/new)** rather than opening a public issue so we can coordinate a fix and advisory before disclosure.

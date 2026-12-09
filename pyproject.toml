@@ -9,6 +9,7 @@ description = "Quote-backed, scoped incremental SQLite memory for AI agents"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
+authors = [{ name = "madaxx01" }]
 requires-python = ">=3.11"
 keywords = ["ai", "agents", "memory", "sqlite", "provenance", "llm", "rag"]
 classifiers = [
