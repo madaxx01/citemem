@@ -3,7 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sales desk · citemem</title>
+  <title>citemem — Quote-Backed SQLite Memory for AI Agents</title>
+  <meta name="description" content="Zero-dependency Python SQLite memory library for AI agents. Every stored memory cites a verbatim quote from a logged source, with append-only history, namespace isolation, and honest token budgets.">
+  <link rel="canonical" href="https://madaxx01.github.io/citemem/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="citemem">
+  <meta property="og:title" content="citemem — Quote-Backed SQLite Memory for AI Agents">
+  <meta property="og:description" content="Zero-dependency SQLite memory for AI agents where every stored memory cites an exact verbatim quote, with revision history, namespace isolation, and honest prompt budgets.">
+  <meta property="og:url" content="https://madaxx01.github.io/citemem/">
+  <meta property="og:image" content="https://madaxx01.github.io/citemem/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="citemem — Quote-backed SQLite memory for AI agents with Python usage example">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="citemem — Quote-Backed SQLite Memory for AI Agents">
+  <meta name="twitter:description" content="Zero-dependency SQLite memory for AI agents where every stored memory cites an exact verbatim quote, with revision history and namespace isolation.">
+  <meta name="twitter:image" content="https://madaxx01.github.io/citemem/og-card.png">
   <link rel="stylesheet" href="sales.css">
   <script defer src="engine.js"></script>
   <script defer src="sales-fixtures.js"></script>
@@ -17,13 +33,15 @@
         <a href="developers.html#guides" class="docs">Quickstart &amp; Playbooks</a>
         <a href="developers.html#examples" class="docs">Examples</a>
         <a href="developers.html#playground" class="docs docs-cta">Developer playground <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/madaxx01/citemem" class="docs" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
   <main class="wrap">
     <header class="intro">
+      <p class="eyebrow">citemem · Zero-dependency SQLite memory library for AI agents · <code>pip install citemem</code></p>
       <h1>Your sales desk</h1>
-      <p>Pick an account and update your briefing with the customer’s latest news — powered by quote-backed, isolated SQLite memory.</p>
+      <p>Interactive demo of <strong>citemem</strong>, a Python memory library for AI agents. Pick an account and update your briefing with the customer’s latest news to see verbatim quotes, revision history, and strict namespace isolation in action.</p>
     </header>
     <noscript>Enable JavaScript to try the interactive sample accounts.</noscript>
     <div class="desk">
@@ -63,22 +81,42 @@
         </div>
       </div>
       <pre class="bridge-code"><code>from citemem import Memory
+# Provider adapters (OpenAI, Anthropic, Gemini, tiktoken)
+# live in examples/adapters/ in the GitHub repo.
+from examples.adapters.openai_adapter import (
+    make_openai_completion,
+)
 
-with Memory("sales.sqlite3", "account:acme-studio",
-            completion=my_llm_adapter, token_counter=len) as mem:
+with Memory(
+    "sales.sqlite3",
+    namespace="account:acme-studio",
+    completion=make_openai_completion(client),
+    token_counter=len,  # or tiktoken_counter
+) as mem:
     # 1. Store raw customer message verbatim
-    mem.ingest("email-2", "Priya Shah is handling purchasing now.",
-               subject="Acme Studio", origin="user", observed_at=1798848000)
-
-    # 2. Extract quote-backed revision (keeps Jordan Lee in history)
+    mem.ingest(
+        "email-2",
+        "Priya Shah is handling purchasing now.",
+        subject="Acme Studio",
+        origin="user",
+        observed_at=1798848000,
+    )
+    # 2. Extract quote-backed revision (keeps history)
     mem.process_pending(max_sources=16)
 
-    # 3. Read current facts &amp; build a budget-checked prompt
+    # 3. Build a budget-checked prompt block
     brief = mem.context("Acme Studio", budget=2000)
     print(brief["text"], brief["degraded"])</code></pre>
     </section>
 
-    <footer>Fictional accounts · Scripted, offline demo · See <code>examples/sales_desk_memory.py</code> for the runnable Python version</footer>
+    <footer class="site-footer">
+      <span>Fictional accounts · Scripted offline demo · See <a href="https://github.com/madaxx01/citemem/blob/main/examples/sales_desk_memory.py" target="_blank" rel="noopener noreferrer"><code>examples/sales_desk_memory.py</code></a></span>
+      <span class="footer-links">
+        <a href="https://github.com/madaxx01/citemem" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://pypi.org/project/citemem/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="developers.html">Docs &amp; Playground</a>
+      </span>
+    </footer>
   </main>
 </body>
 </html>

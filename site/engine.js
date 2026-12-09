@@ -603,8 +603,11 @@
       introDesc:
         "A customer reports checkout timeouts. Watch citemem record a cautious hypothesis, overturn it when a worker log reveals an expired TLS certificate, keep full history, and isolate tenant:globex.",
       introCode: `# Open SQLite memory locked to namespace "tenant:acme"
-memory = Memory("support.sqlite3", "tenant:acme",
-                completion=my_llm_adapter, token_counter=len, wal=True)`,
+# See examples/adapters/ for OpenAI, Anthropic, Gemini & tiktoken adapters
+memory = Memory(
+    "support.sqlite3", "tenant:acme",
+    completion=openai_adapter, token_counter=len, wal=True,
+)`,
       steps: [
         {
           short: "1. Ingest ticket",
@@ -752,10 +755,12 @@ assert memory.ingest("ticket-101", "Customer reports checkout webhook timeouts s
       introTitle: "Ready to run Scenario 2 (Verify, Summarize & Auto-Invalidate)",
       introDesc:
         "See the full operational lifecycle on an SRE outage: extract a verbatim fact, promote it to verified with an on-call policy, build a shift-handoff summary, watch mitigation automatically mark that summary STALE, and prune noisy healthchecks.",
-      introCode: `memory = Memory(
+      introCode: `# See examples/adapters/ for ready-made LLM & tiktoken adapters
+memory = Memory(
     "incidents.sqlite3", "incident:2027-0412",
-    completion=my_llm, token_counter=len,
-    verification_policy=oncall_policy, summarizer=handoff_summarizer, wal=True,
+    completion=openai_adapter, token_counter=len,
+    verification_policy=oncall_policy,
+    summarizer=handoff_summarizer, wal=True,
 )`,
       steps: [
         {
@@ -926,8 +931,11 @@ memory.process_pending()
       introDesc:
         "See the exact SQLite memory operations powering the Acme Studio sales desk on index.html: ingest discovery notes, update the proposal recipient when an email arrives, keep Jordan Lee as technical contact, and isolate Juniper Goods.",
       introCode: `# Open SQLite memory locked to namespace "account:acme-studio"
-memory = Memory("sales.sqlite3", "account:acme-studio",
-                completion=my_llm_adapter, token_counter=len)`,
+# See examples/adapters/ for OpenAI, Anthropic, Gemini & tiktoken adapters
+memory = Memory(
+    "sales.sqlite3", "account:acme-studio",
+    completion=openai_adapter, token_counter=len,
+)`,
       steps: [
         {
           short: "1. Discovery notes",

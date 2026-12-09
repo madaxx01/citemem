@@ -7,18 +7,23 @@
   window.CiteMemSite = window.CiteMemSite || {};
 
   const HERO_CODE = `from citemem import Memory
+# Ready-made OpenAI, Anthropic, Gemini & tiktoken adapters:
+# see examples/adapters/ in the repository.
+from examples.adapters.openai_adapter import (
+    make_openai_completion,
+)
 
 with Memory(
     "agent.sqlite3",
     namespace="tenant:acme",
-    completion=my_llm_adapter,
-    token_counter=my_token_counter,
+    completion=make_openai_completion(client),
+    token_counter=len,  # or make_tiktoken_counter()
     wal=True,
 ) as memory:
     # 1. Save raw user or tool output verbatim
     memory.ingest(
         "ticket-101",
-        "Customer reports checkout webhook timeouts since 09:00 UTC",
+        "Checkout webhook timeouts since 09:00 UTC",
         subject="account:acme-prod",
         origin="user",
         observed_at=1700000100,
@@ -27,7 +32,7 @@ with Memory(
     # 2. Extract quote-backed notes via your LLM adapter
     memory.process_pending(max_sources=32)
 
-    # 3. Search current memory (also checks revision history)
+    # 3. Search current memory (also checks history)
     notes = memory.retrieve("checkout")
 
     # 4. Build a strictly budgeted, honest prompt block
@@ -299,13 +304,17 @@ def drain_pending(memory, max_sources=16):
           lang: "python",
           filename: "tenant_factory.py",
           code: `from citemem import Memory
+# Copy examples/adapters/tiktoken_counter.py for exact model token counts
+from examples.adapters.tiktoken_counter import make_tiktoken_counter
+
+token_counter = make_tiktoken_counter("cl100k_base")
 
 def open_tenant_memory(db_path: str, tenant_id: str, completion=None) -> Memory:
     return Memory(
         db_path,
         namespace=f"tenant:{tenant_id}",
         completion=completion,
-        token_counter=my_token_counter,
+        token_counter=token_counter,
         counter_name="tiktoken:cl100k_base",
         wal=True,
         busy_timeout_ms=5000,

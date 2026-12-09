@@ -24,8 +24,10 @@ button:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px soli
 .docs { font-size: .9rem; }
 .docs:hover { text-decoration: underline; }
 .intro { padding: clamp(26px, 5vw, 54px) 0 28px; }
+.intro .eyebrow { margin: 0 0 10px; font: 700 .74rem/1.5 Inter, "Segoe UI", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+.intro .eyebrow code { font: 600 .86em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: none; letter-spacing: 0; background: #e0eee4; padding: 2px 6px; border-radius: 4px; color: var(--ink); }
 .intro h1 { margin: 0; font: 500 clamp(2.7rem, 6vw, 4.3rem)/1.05 var(--serif); letter-spacing: -.055em; }
-.intro p { color: var(--muted); margin: 10px 0 0; }
+.intro p { color: var(--muted); margin: 10px 0 0; max-width: 68ch; }
 .desk { display: grid; grid-template-columns: minmax(185px, 1fr) minmax(0, 2.8fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
 .caption { font: 700 .72rem/1.5 Inter, "Segoe UI", sans-serif; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
 .accounts { border-top: 2px solid var(--ink); padding-top: 14px; }
@@ -106,10 +108,25 @@ blockquote { margin: 13px 0 19px; }
   overflow-x: auto;
   font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
-footer { margin: 30px 0 18px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+.site-footer {
+  margin: 30px 0 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 18px;
+}
+.site-footer a { color: var(--green); font-weight: 600; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.footer-links { display: inline-flex; flex-wrap: wrap; gap: 14px; }
 @media (max-width: 720px) {
   .desk { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .dev-bridge { grid-template-columns: minmax(0, 1fr); }
+  .bridge-code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; }
   #accounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .account { display: block; line-height: 1.3; }
   .initials { display: none; }

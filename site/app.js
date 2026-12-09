@@ -684,11 +684,11 @@
 
     const stage = PIPELINE_STAGES[activePipelineIdx];
     document.getElementById("pipeline-detail").innerHTML = `
-      <h4>
+      <h3>
         <span>${esc(stage.num)}. ${esc(stage.name)}</span>
         <span class="badge badge-neutral">${esc(stage.module)}</span>
         <span class="badge badge-asserted">${esc(stage.tx)}</span>
-      </h4>
+      </h3>
       <p>${inlineMd(stage.summary)}</p>
       <div class="pipe-facts">
         ${stage.guarantees.map((g) => `<span class="badge badge-verified">&check; ${esc(g)}</span>`).join("")}
@@ -869,7 +869,10 @@
 
     if ("IntersectionObserver" in window) {
       const sections = links
-        .map((l) => document.querySelector(l.getAttribute("href")))
+        .map((l) => {
+          const href = l.getAttribute("href") || "";
+          return href.startsWith("#") ? document.querySelector(href) : null;
+        })
         .filter(Boolean);
       const observer = new IntersectionObserver(
         (entries) => {

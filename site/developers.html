@@ -3,7 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>citemem — Trustworthy SQLite Memory for AI Agents</title>
+  <title>citemem — Interactive Playground, Playbooks &amp; Python API</title>
+  <meta name="description" content="Interactive playground, 5-minute quickstart, production playbooks, and API reference for citemem — a zero-dependency quote-backed SQLite memory library for AI agents." />
+  <link rel="canonical" href="https://madaxx01.github.io/citemem/developers.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="citemem" />
+  <meta property="og:title" content="citemem — Interactive Playground, Playbooks &amp; Python API" />
+  <meta property="og:description" content="Step through quote-backed SQLite agent memory in your browser, test fail-closed guardrails, and grab copy-ready playbooks for Python." />
+  <meta property="og:url" content="https://madaxx01.github.io/citemem/developers.html" />
+  <meta property="og:image" content="https://madaxx01.github.io/citemem/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="citemem — Quote-backed SQLite memory for AI agents with Python usage example" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="citemem — Interactive Playground, Playbooks &amp; Python API" />
+  <meta name="twitter:description" content="Step through quote-backed SQLite agent memory in your browser, test fail-closed guardrails, and grab copy-ready playbooks for Python." />
+  <meta name="twitter:image" content="https://madaxx01.github.io/citemem/og-card.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -22,6 +38,7 @@
         <a class="nav-link" href="#guides">Tutorials &amp; Playbooks</a>
         <a class="nav-link" href="#examples">Examples</a>
         <a class="nav-link" href="#api">Rules &amp; API</a>
+        <a class="nav-link" href="https://github.com/madaxx01/citemem" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
 
       <div class="topbar-actions">
@@ -223,7 +240,7 @@
             <!-- Derived Summaries Sub-panel -->
             <div class="derived-panel">
               <div class="derived-head">
-                <h4>Derived Summaries (<code>artifacts()</code>)</h4>
+                <h3>Derived Summaries (<code>artifacts()</code>)</h3>
                 <span class="sim-meta-pill" id="sim-artifacts-meta"></span>
               </div>
               <div id="sim-artifacts"></div>
@@ -257,7 +274,7 @@
         <div class="guardrail-section">
           <div class="guardrail-head">
             <div>
-              <h4>Try to Break the Rules (Safe Isolated Tests)</h4>
+              <h3>Try to Break the Rules (Safe Isolated Tests)</h3>
               <p>Each test runs against an isolated copy of the rules — click any button at any time to see how <code>citemem</code> fails closed without corrupting your database.</p>
             </div>
           </div>
@@ -376,8 +393,13 @@
     </section>
 
     <footer class="footer">
-      <span><strong>citemem v0.2.0</strong> &middot; Standalone Python &ge;3.11 + SQLite memory library</span>
-      <span>Offline deterministic playground &amp; docs — no live LLM validation claimed</span>
+      <span><strong>citemem v0.2.0</strong> &middot; Standalone Python &ge;3.11 + SQLite memory library &middot; Apache-2.0</span>
+      <span class="footer-links">
+        <a href="https://github.com/madaxx01/citemem" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://pypi.org/project/citemem/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="index.html">Sales demo</a>
+        <span>Offline deterministic playground</span>
+      </span>
     </footer>
   </main>
 
