@@ -16,7 +16,13 @@
 ## Install
 
 ```bash
-pip install git+https://github.com/madaxx01/citemem
+pip install citemem
+```
+
+Or with `uv`:
+
+```bash
+uv add citemem
 ```
 
 For local development:

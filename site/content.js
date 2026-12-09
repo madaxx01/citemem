@@ -122,8 +122,8 @@ with Memory(
           body: "Clone the repository (or install the package in your project) and run one of the self-contained offline examples — no API keys required:",
           lang: "powershell",
           filename: "Terminal",
-          code: `# Install citemem directly from GitHub
-pip install git+https://github.com/madaxx01/citemem
+          code: `# Install citemem from PyPI
+pip install citemem
 
 # Or clone locally to run tests and examples
 git clone https://github.com/madaxx01/citemem.git
