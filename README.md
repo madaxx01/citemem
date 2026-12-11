@@ -15,6 +15,7 @@
 **Try the live interactive demos (runs 100% offline in your browser):**
 - [Sales Desk Walkthrough](https://madaxx01.github.io/citemem/) — see quote-backed account briefings update with full revision trails
 - [Developer Playground & Playbooks](https://madaxx01.github.io/citemem/developers.html) — step through Support, SRE, and Sales scenarios, slide context budgets, and test fail-closed guardrails
+- **[MayaKeeps (Flagship App)](https://github.com/madaxx01/mayakeeps)** — full local-first AI journaling companion, OpenAI Realtime voice partner, and illustrated scrapbook built on `citemem`
 
 ---
 
@@ -148,6 +149,26 @@ python examples/incident_response_playbook.py # SRE triage, direct revise(), shi
 python examples/sales_desk_memory.py          # Python companion to the interactive Sales Desk demo
 python examples/full_lifecycle_demo.py        # Schema v0->v5 migration, embeddings, pruning & erasure
 ```
+
+---
+
+## Flagship Showcase: MayaKeeps
+
+Want to see **citemem** powering a full local-first AI application end to end?
+
+**[MayaKeeps](https://github.com/madaxx01/mayakeeps)** is an open-source personal AI journaling companion, OpenAI Realtime voice partner, and illustrated keepsake scrapbook built directly on `citemem`:
+
+<p align="center">
+  <a href="https://github.com/madaxx01/mayakeeps">
+    <img src="https://raw.githubusercontent.com/madaxx01/mayakeeps/main/docs/media/citemem-inspector.png" alt="MayaKeeps CiteMem Memory Inspector" width="88%" />
+  </a>
+</p>
+
+What MayaKeeps demonstrates with `citemem`:
+- **Quote-backed user facts & persona state:** Verbatim user facts (`subject="friend"`, `origin="user"`, `kind="fact"`, `status="asserted"`) alongside Maya's inner-life state (`subject="maya"`, `origin="persona"`, `kind="hypothesis"`, `status="tentative"`).
+- **Interactive Memory Inspector UI:** Inspect cited source quotes, expand full `history()` timelines, promote memories via a custom `verify()` policy, and refute/forget claims with `revise()`.
+- **Live derived-profile invalidation:** Verifying or refuting any memory immediately flips derived `subject_profile` artifacts to `STALE` in the UI until rebuilt via `summarize()`.
+- **Zero-config lexical → hybrid upgrade:** Runs out of the box with lexical retrieval (ChatGPT subscription only) and upgrades automatically to OpenAI hybrid retrieval (`text-embedding-3-small`) when `OPENAI_API_KEY` is present.
 
 ---
 
