@@ -152,6 +152,24 @@ python examples/full_lifecycle_demo.py        # Schema v0->v5 migration, embeddi
 
 ---
 
+## Benchmarks & Live Model Conformance
+
+Reproducible, zero-dependency benchmarks live in [`benchmarks/`](benchmarks/README.md):
+
+- **Contradiction & Stale-Profile Benchmark (`python benchmarks/contradiction_benchmark.py`):** Offline comparison of `citemem` vs. a flat vector RAG + cached summary baseline across 6 failure modes (fact superseding, refutation → atomic profile invalidation, hallucinated quote rejection, persona speculation isolation, verified-fact protection, and budget honesty): **`citemem` 6/6 vs. naive baseline 0/6**.
+- **Live-Model Conformance Runner (`python benchmarks/live_conformance.py`):** Tests real OpenAI, Gemini, and local Ollama models against `completion_response_schema()` and `Memory.process_pending()`, measuring first-pass compliance and automatic single-retry repair rates:
+
+| Model | Runtime | 1st-Pass | With 1-Retry Repair | Total Latency |
+|---|---|---:|---:|---:|
+| **`gemini-3.5-flash-lite`** | Gemini API | **5/5** | **5/5** | `6.3 s` |
+| **`qwen4-35b-a3b-abliterated`** | Local Ollama (RTX 3060, 64K `q8_0`) | **5/5** | **5/5** | `20.8 s` |
+| **`gpt-4.1-mini`** | OpenAI API (`strict: true`) | **5/5** | **5/5** | `22.1 s` |
+| **`gemma4:12b-it-qat`** | Local Ollama (RTX 3060) | **4/5** | **4/5** | `17.7 s` *(warm)* |
+
+See [`benchmarks/README.md`](benchmarks/README.md) for full scenario details and copy-paste commands to benchmark your own model.
+
+---
+
 ## Flagship Showcase: MayaKeeps
 
 Want to see **citemem** powering a full local-first AI application end to end?

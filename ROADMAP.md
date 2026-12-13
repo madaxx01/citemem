@@ -10,8 +10,8 @@
 - Current semantic/hybrid retrieval computes cosine similarity in pure Python with zero dependencies.
 - Planned improvement: expose an optional vector-index protocol so hosts with tens of thousands of records can plug in `sqlite-vec`, FAISS, or an external ANN store without changing `Memory`'s transactional revision or namespace guarantees.
 
-## 3. Live-Model Conformance & Repair Benchmarks
-- Publish a reproducible evaluation suite testing real structured-output models (OpenAI, Anthropic, Gemini, and local open-weights models) against `completion_response_schema()` to measure exact-quote compliance, timestamp discipline, and automatic single-retry repair rates.
+## 3. Live-Model Conformance & Repair Benchmarks *(Shipped in `benchmarks/`)*
+- Reproducible offline contradiction/staleness suite (`benchmarks/contradiction_benchmark.py`) and zero-dependency live conformance + single-retry repair runner (`benchmarks/live_conformance.py`) testing OpenAI, Gemini, and local Ollama models against `completion_response_schema()`. See [`benchmarks/README.md`](benchmarks/README.md) for results and commands.
 
 ## 4. Operational Guides & Multi-Process Benchmarks
 - Document multi-process WAL throughput characteristics, backup/restore (`sqlite3.Connection.backup`), and optional SQLCipher encryption-at-rest integration patterns.
