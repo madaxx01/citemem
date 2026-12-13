@@ -1,8 +1,10 @@
 """Versioned forward-only SQLite schema migrations."""
 
+import sqlite3
+
 from .exceptions import ValidationError
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 
 
 def _migrate_v1(db):
@@ -88,12 +90,68 @@ def _migrate_v5(db):
     db.execute("CREATE INDEX IF NOT EXISTS idx_artifacts_ns_subject ON derived_artifacts(namespace, subject)")
 
 
+def has_revisions_fts(db) -> bool:
+    row = db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='revisions_fts'"
+    ).fetchone()
+    return row is not None
+
+
+def rebuild_revisions_fts(db) -> None:
+    if has_revisions_fts(db):
+        db.execute("INSERT INTO revisions_fts(revisions_fts) VALUES('rebuild')")
+
+
+def _migrate_v6(db):
+    """Auto-detect SQLite FTS5 trigram support and add trigger-synced lexical prefilter."""
+    try:
+        db.execute("""
+            CREATE VIRTUAL TABLE IF NOT EXISTS revisions_fts USING fts5(
+                namespace UNINDEXED,
+                subject,
+                key,
+                text,
+                content='revisions',
+                content_rowid='rowid',
+                tokenize='trigram'
+            )
+        """)
+        db.execute("""
+            CREATE TRIGGER IF NOT EXISTS revisions_fts_ai AFTER INSERT ON revisions BEGIN
+                INSERT INTO revisions_fts(rowid, namespace, subject, key, text)
+                VALUES (new.rowid, new.namespace, new.subject, new.key, new.text);
+            END
+        """)
+        db.execute("""
+            CREATE TRIGGER IF NOT EXISTS revisions_fts_ad AFTER DELETE ON revisions BEGIN
+                INSERT INTO revisions_fts(revisions_fts, rowid, namespace, subject, key, text)
+                VALUES ('delete', old.rowid, old.namespace, old.subject, old.key, old.text);
+            END
+        """)
+        db.execute("""
+            CREATE TRIGGER IF NOT EXISTS revisions_fts_au AFTER UPDATE ON revisions BEGIN
+                INSERT INTO revisions_fts(revisions_fts, rowid, namespace, subject, key, text)
+                VALUES ('delete', old.rowid, old.namespace, old.subject, old.key, old.text);
+                INSERT INTO revisions_fts(rowid, namespace, subject, key, text)
+                VALUES (new.rowid, new.namespace, new.subject, new.key, new.text);
+            END
+        """)
+        db.execute("INSERT INTO revisions_fts(revisions_fts) VALUES('rebuild')")
+    except sqlite3.OperationalError:
+        # SQLite build lacks FTS5 or trigram tokenizer; fall back transparently to full scan.
+        db.execute("DROP TRIGGER IF EXISTS revisions_fts_ai")
+        db.execute("DROP TRIGGER IF EXISTS revisions_fts_ad")
+        db.execute("DROP TRIGGER IF EXISTS revisions_fts_au")
+        db.execute("DROP TABLE IF EXISTS revisions_fts")
+
+
 MIGRATIONS = (
     (1, _migrate_v1),
     (2, _migrate_v2),
     (3, _migrate_v3),
     (4, _migrate_v4),
     (5, _migrate_v5),
+    (6, _migrate_v6),
 )
 
 

@@ -129,12 +129,14 @@ Most agent memory libraries (Mem0, Letta/MemGPT, Zep, or plain vector RAG) optim
 
 ## Connecting Real LLMs & Asyncio
 
-- **Built-in JSON Schemas:** `completion_response_schema()` and `summary_response_schema()` return strict JSON Schema dicts ready for structured outputs.
+- **Built-in JSON Schemas & Self-Repair Helpers:** `completion_response_schema()` and `summary_response_schema()` return strict JSON Schema dicts ready for structured outputs. Wrap any extractor with `with_repair(...)` / `with_async_repair(...)` to automatically feed `ValidationError` feedback back to smaller or local LLMs for bounded self-repair, and use `refresh_stale_artifacts(...)` to rebuild `stale=True` derived profiles in one call.
 - **Copy-Paste Provider Adapters:** Zero-core-dependency adapters live in [`examples/adapters/`](examples/adapters/):
+  - [`ollama_adapter.py`](examples/adapters/ollama_adapter.py) (Zero-dependency local/LAN Ollama `/api/chat` + `with_repair`)
   - [`openai_adapter.py`](examples/adapters/openai_adapter.py) (OpenAI Responses API structured outputs)
   - [`anthropic_adapter.py`](examples/adapters/anthropic_adapter.py) (Anthropic Messages forced tool use)
   - [`gemini_adapter.py`](examples/adapters/gemini_adapter.py) (Google GenAI JSON schema output)
   - [`tiktoken_counter.py`](examples/adapters/tiktoken_counter.py) (`tiktoken` exact token counting)
+- **Fast Lexical Retrieval (`schema v6`):** Auto-detects SQLite FTS5 `trigram` support (`mem.fts5_enabled`) to prefilter lexical searches (~32× faster on 2,000 revisions) while preserving 100% exact substring parity and falling back transparently if FTS5 is unavailable.
 - **Asyncio (`AsyncMemory`):** `async with AsyncMemory("app.sqlite3", "tenant:acme", ...) as mem:` safely serializes SQLite on a dedicated single-thread executor while dispatching `async def` model/embedder/policy callbacks back onto your running event loop.
 
 ---

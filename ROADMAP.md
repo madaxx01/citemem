@@ -2,9 +2,8 @@
 
 `citemem` keeps its core small, zero-dependency, and rock-solid on SQLite. The items below represent planned post-v0.2 capabilities once the public API settles:
 
-## 1. Scaling Lexical Search — Optional SQLite FTS5 Trigram Prefiltering
-- Current lexical retrieval scans scoped `revisions(subject, key, text)` in Python, which is simple, exact, and fast up to a few thousand records per namespace.
-- Planned improvement: add an optional/auto-detected SQLite FTS5 `trigram` virtual table to prefilter candidate `(subject, key)` identities for query terms of length ≥ 3 while preserving exact arbitrary-substring semantics (`all(t in haystack)`) and falling back transparently for shorter terms or SQLite builds without FTS5.
+## 1. Scaling Lexical Search — Optional SQLite FTS5 Trigram Prefiltering *(Shipped in v0.3.0 — schema v6)*
+- Auto-detected trigger-synced `revisions_fts` (`tokenize='trigram'`) virtual table prefilters candidate revisions for ASCII query terms of length ≥ 3 (~32× faster on 2,000 revisions) while preserving exact arbitrary-substring semantics (`all(t in haystack)`) and falling back transparently for shorter/non-ASCII terms or SQLite builds without FTS5.
 
 ## 2. Scaling Semantic Retrieval — Pluggable Vector Index Backends
 - Current semantic/hybrid retrieval computes cosine similarity in pure Python with zero dependencies.

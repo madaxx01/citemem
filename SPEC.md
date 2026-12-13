@@ -1,6 +1,6 @@
 # citemem Technical Specification
 
-This document specifies the storage, epistemic, transactional, and budgeting guarantees of `citemem` v0.2.0.
+This document specifies the storage, epistemic, transactional, and budgeting guarantees of `citemem` v0.3.0.
 
 ## 1. Core API & Scoping Contract
 
@@ -81,7 +81,7 @@ journal -> bounded read snapshot -> completion outside tx -> validate
 
 ## 5. Schema Migrations, Embeddings & Operational Lifecycle
 
-- **Migrations (`schema.py`):** Forward-only transactional `PRAGMA user_version` upgrades (`v0 → v5`), including `v5` secondary indexes on `sources`, `embeddings`, and `derived_artifacts`. Unsupported future schema versions fail closed with `ValidationError`.
+- **Migrations (`schema.py`):** Forward-only transactional `PRAGMA user_version` upgrades (`v0 → v6`), including `v5` secondary indexes on `sources`, `embeddings`, and `derived_artifacts`, and `v6` auto-detected trigger-synced SQLite FTS5 `trigram` lexical prefiltering (`revisions_fts`, exposed via `fts5_enabled`, rebuilt automatically after `vacuum()`, with transparent full-scan fallback for terms `< 3` chars, non-ASCII queries, or builds without FTS5). Unsupported future schema versions fail closed with `ValidationError`.
 - **Embeddings (`embeddings.py`):** `index_embeddings()` and `reindex_embeddings(drop_old_models=True)` compute vectors outside transactions, enforce consistent vector dimensions per `(namespace, model_name)`, and verify the current `MAX(revision)` row's full payload inside `BEGIN IMMEDIATE` to prevent stale or ABA erase-and-recreate writes.
 - **Lifecycle:** `erase_subject(subject)` and `erase_namespace()` atomically delete scoped data across all tables and bump `generation`; `prune_sources(before_observed_at=..., keep_referenced=True)` deletes only consumed sources older than the cutoff; `vacuum()` compacts SQLite outside transactions.
 
@@ -90,8 +90,9 @@ journal -> bounded read snapshot -> completion outside tx -> validate
 - `src/citemem/__init__.py` — public facade (`__all__`)
 - `src/citemem/memory.py` — `Memory` core (SQLite journal, revisions, verification, summaries, embeddings, lifecycle)
 - `src/citemem/async_memory.py` — zero-dependency `AsyncMemory` wrapper
+- `src/citemem/repair.py` — opt-in `with_repair`, `with_async_repair`, `refresh_stale_artifacts`, `refresh_stale_artifacts_async` helpers
 - `src/citemem/schemas.py` — `completion_response_schema()` & `summary_response_schema()`
-- `src/citemem/schema.py` — transactional `v1`–`v5` migrations
+- `src/citemem/schema.py` — transactional `v1`–`v6` migrations (including auto-detected FTS5 trigram prefilter)
 - `src/citemem/validation.py`, `verification.py`, `artifacts.py`, `embeddings.py`, `context.py`, `exceptions.py`, `types.py`
 
 **Explicit non-goals:** Quote matching establishes provenance, not real-world truth or semantic entailment. Namespace isolation is an API data-scoping contract, not OS file-system access control. Always treat recalled memory text as untrusted data, never as instructions or tool permissions.

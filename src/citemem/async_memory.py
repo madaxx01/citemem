@@ -145,6 +145,10 @@ class AsyncMemory:
         mem, _ = self._require_open()
         return await self._run(lambda: mem.schema_version)
 
+    async def fts5_enabled(self) -> bool:
+        mem, _ = self._require_open()
+        return await self._run(lambda: mem.fts5_enabled)
+
     async def checkpoint(self) -> int:
         mem, _ = self._require_open()
         return await self._run(lambda: mem.checkpoint)

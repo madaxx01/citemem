@@ -18,7 +18,7 @@ from .exceptions import (
     SnapshotConflictError,
     ValidationError,
 )
-from .schema import get_schema_version, migrate
+from .schema import get_schema_version, has_revisions_fts, migrate, rebuild_revisions_fts
 from .types import (
     ArtifactKind,
     ArtifactRecord,
@@ -124,6 +124,7 @@ class Memory:
             if wal and os.fspath(path) != ":memory:":
                 self._db.execute("PRAGMA journal_mode=WAL")
             migrate(self._db)
+            self._has_fts5 = has_revisions_fts(self._db)
             self._db.execute("INSERT OR IGNORE INTO scopes(namespace) VALUES (?)", (namespace,))
         except BaseException:
             self._db.close()
@@ -154,6 +155,10 @@ class Memory:
     @property
     def schema_version(self) -> int:
         return get_schema_version(self._db)
+
+    @property
+    def fts5_enabled(self) -> bool:
+        return self._has_fts5
 
     @property
     def checkpoint(self) -> int:
@@ -485,11 +490,23 @@ class Memory:
         return rows
 
     def _matching_lexical_identities(self, terms: list[str]) -> set[tuple[str, str]]:
+        fts_terms = [t for t in terms if len(t) >= 3 and t.isascii()]
+        if self._has_fts5 and fts_terms:
+            match_expr = " ".join('"' + t.replace('"', '""') + '"' for t in fts_terms)
+            rows_iter = self._db.execute(
+                "SELECT r.subject, r.key, r.text "
+                "FROM revisions_fts f "
+                "JOIN revisions r ON r.rowid = f.rowid "
+                "WHERE r.namespace=? AND revisions_fts MATCH ?",
+                (self.namespace, match_expr),
+            )
+        else:
+            rows_iter = self._db.execute(
+                "SELECT subject, key, text FROM revisions WHERE namespace=?",
+                (self.namespace,),
+            )
         matched: set[tuple[str, str]] = set()
-        for hrow in self._db.execute(
-            "SELECT subject, key, text FROM revisions WHERE namespace=?",
-            (self.namespace,),
-        ):
+        for hrow in rows_iter:
             ident = (hrow["subject"], hrow["key"])
             if ident in matched:
                 continue
@@ -1130,3 +1147,6 @@ class Memory:
         if self._db.in_transaction:
             raise RuntimeError("cannot vacuum inside an active transaction")
         self._db.execute("VACUUM")
+        if self._has_fts5:
+            with self._tx(immediate=True):
+                rebuild_revisions_fts(self._db)

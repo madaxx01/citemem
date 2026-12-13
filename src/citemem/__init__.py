@@ -1,6 +1,6 @@
 """Scoped, evidence-backed incremental SQLite memory. No implicit providers."""
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 from .async_memory import AsyncMemory
 from .exceptions import (
@@ -13,6 +13,12 @@ from .exceptions import (
     VerificationRejectedError,
 )
 from .memory import Memory
+from .repair import (
+    refresh_stale_artifacts,
+    refresh_stale_artifacts_async,
+    with_async_repair,
+    with_repair,
+)
 from .schema import SCHEMA_VERSION
 from .schemas import completion_response_schema, summary_response_schema
 from .types import (
@@ -93,5 +99,9 @@ __all__ = [
     "VerificationRejectedError",
     "__version__",
     "completion_response_schema",
+    "refresh_stale_artifacts",
+    "refresh_stale_artifacts_async",
     "summary_response_schema",
+    "with_async_repair",
+    "with_repair",
 ]
