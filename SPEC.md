@@ -1,6 +1,6 @@
 # citemem Technical Specification
 
-This document specifies the storage, epistemic, transactional, and budgeting guarantees of `citemem` v0.3.0.
+This document specifies the storage, epistemic, transactional, and budgeting guarantees of `citemem` v0.4.0.
 
 ## 1. Core API & Scoping Contract
 
@@ -90,6 +90,7 @@ journal -> bounded read snapshot -> completion outside tx -> validate
 - `src/citemem/__init__.py` — public facade (`__all__`)
 - `src/citemem/memory.py` — `Memory` core (SQLite journal, revisions, verification, summaries, embeddings, lifecycle)
 - `src/citemem/async_memory.py` — zero-dependency `AsyncMemory` wrapper
+- `src/citemem/mcp_server.py` — zero-dependency JSON-RPC 2.0 MCP stdio server (`CiteMemMCPServer` / `citemem-mcp` CLI)
 - `src/citemem/repair.py` — opt-in `with_repair`, `with_async_repair`, `refresh_stale_artifacts`, `refresh_stale_artifacts_async` helpers
 - `src/citemem/schemas.py` — `completion_response_schema()` & `summary_response_schema()`
 - `src/citemem/schema.py` — transactional `v1`–`v6` migrations (including auto-detected FTS5 trigram prefilter)

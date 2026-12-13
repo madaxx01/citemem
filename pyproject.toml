@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "citemem"
-version = "0.3.0"
+version = "0.4.0"
 description = "Quote-backed, scoped incremental SQLite memory for AI agents"
 readme = "README.md"
 license = "Apache-2.0"
@@ -30,6 +30,9 @@ Homepage = "https://madaxx01.github.io/citemem/"
 Documentation = "https://madaxx01.github.io/citemem/developers.html"
 Repository = "https://github.com/madaxx01/citemem"
 Issues = "https://github.com/madaxx01/citemem/issues"
+
+[project.scripts]
+citemem-mcp = "citemem.mcp_server:main"
 
 [dependency-groups]
 dev = ["pytest>=8.0"]

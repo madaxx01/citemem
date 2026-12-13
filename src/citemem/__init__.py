@@ -1,6 +1,6 @@
 """Scoped, evidence-backed incremental SQLite memory. No implicit providers."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 from .async_memory import AsyncMemory
 from .exceptions import (
@@ -12,6 +12,7 @@ from .exceptions import (
     ValidationError,
     VerificationRejectedError,
 )
+from .mcp_server import CiteMemMCPServer
 from .memory import Memory
 from .repair import (
     refresh_stale_artifacts,
@@ -64,6 +65,7 @@ __all__ = [
     "BudgetExceededError",
     "ChangeInput",
     "CiteMemError",
+    "CiteMemMCPServer",
     "CompletionFn",
     "CompletionRequest",
     "CompletionResponse",

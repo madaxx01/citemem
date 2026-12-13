@@ -42,6 +42,25 @@ uv run pytest -q
 
 ---
 
+## Use Directly in Claude Desktop, Cursor & Antigravity (`citemem-mcp`)
+
+`citemem` ships a **zero-dependency MCP stdio server** (`citemem-mcp`) in the box — no extra packages, no Docker, no vector DB:
+
+```json
+{
+  "mcpServers": {
+    "citemem": {
+      "command": "uvx",
+      "args": ["--from", "citemem", "citemem-mcp", "--db", "~/.citemem/memory.db", "--namespace", "default"]
+    }
+  }
+}
+```
+
+Exposes 10 quote-backed memory tools (`citemem_remember`, `citemem_ingest`, `citemem_revise`, `citemem_verify`, `citemem_retrieve`, `citemem_history`, `citemem_context`, `citemem_artifacts`, `citemem_status`, `citemem_erase_subject`), plus `--read-only` mode. See [`docs/mcp.md`](docs/mcp.md) for full details.
+
+---
+
 ## Runnable Quickstart (No API Keys Needed)
 
 Copy and run this self-contained example — it ingests a user ticket, records a cautious `tentative` hypothesis, overturns it when a diagnostic tool log arrives, and builds a budget-checked prompt context:

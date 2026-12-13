@@ -2,6 +2,11 @@
 
 All notable changes to `citemem` are documented in this file.
 
+## [0.4.0] — 2026-12-13
+
+### Added
+- **Zero-dependency MCP stdio server (`citemem-mcp` / `CiteMemMCPServer`)**: pure Python stdlib JSON-RPC 2.0 Model Context Protocol server exposing 10 quote-backed memory tools (`citemem_remember`, `citemem_ingest`, `citemem_revise`, `citemem_verify`, `citemem_retrieve`, `citemem_history`, `citemem_context`, `citemem_artifacts`, `citemem_status`, `citemem_erase_subject`), `--read-only` mode, WAL concurrency, and zero-install `uvx --from citemem citemem-mcp` support for Claude Desktop, Cursor, Antigravity, and Codex. See [`docs/mcp.md`](docs/mcp.md).
+
 ## [0.3.0] — 2026-12-13
 
 ### Added
